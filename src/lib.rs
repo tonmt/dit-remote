@@ -59,6 +59,7 @@ mod tray;
 
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 mod whiteboard;
+pub mod dit;
 
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 mod updater;

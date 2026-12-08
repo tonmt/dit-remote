@@ -680,6 +680,7 @@ List<Locale> supportedLocales = const [
   Locale('sv'),
   Locale('sq'),
   Locale('sr'),
+  Locale('lo'),
   Locale('th'),
   Locale('sl'),
   Locale('ro'),
@@ -3061,7 +3062,10 @@ int versionCmp(String v1, String v2) {
 }
 
 String getWindowName({WindowType? overrideType}) {
-  final name = bind.mainGetAppNameSync();
+  // DIT Remote: window titles use the display name (internal app name has no space).
+  final name = bind.mainGetAppNameSync() == 'DITRemote'
+      ? 'DIT Remote'
+      : bind.mainGetAppNameSync();
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;

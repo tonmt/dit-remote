@@ -28,6 +28,7 @@ mod it;
 mod ja;
 mod ko;
 mod kz;
+mod lo;
 mod lt;
 mod lv;
 mod nb;
@@ -93,6 +94,7 @@ pub const LANGS: &[(&str, &str)] = &[
     ("sv", "Svenska"),
     ("sq", "Shqip"),
     ("sr", "Srpski"),
+    ("lo", "ພາສາລາວ"),
     ("th", "ภาษาไทย"),
     ("sl", "Slovenščina"),
     ("ro", "Română"),
@@ -244,6 +246,7 @@ pub fn translate_locale(name: String, locale: &str) -> String {
         "sv" => sv::T.deref(),
         "sq" => sq::T.deref(),
         "sr" => sr::T.deref(),
+        "lo" => lo::T.deref(),
         "th" => th::T.deref(),
         "sl" => sl::T.deref(),
         "ro" => ro::T.deref(),
@@ -276,7 +279,8 @@ pub fn translate_locale(name: String, locale: &str) -> String {
                 && !name.starts_with("upgrade_rustdesk_server_pro")
                 && name != "powered_by_me"
             {
-                let app_name = crate::get_app_name();
+                // DIT Remote: people see the display name, not the internal app name.
+                let app_name = crate::dit::DISPLAY_NAME.to_owned();
                 if !app_name.contains("RustDesk") {
                     s = s.replace("RustDesk", &app_name);
                 } else {
