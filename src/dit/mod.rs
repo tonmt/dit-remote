@@ -30,8 +30,15 @@ pub fn apply() {
     o.insert("relay-server".to_owned(), SERVER.to_owned());
     o.insert("api-server".to_owned(), API_SERVER.to_owned());
     o.insert("key".to_owned(), SERVER_KEY.to_owned());
-    o.insert("allow-websocket".to_owned(), "Y".to_owned());
     drop(o);
+
+    // WebSocket on by default (the only way in from outside the office: CGNAT line, Cloudflare
+    // tunnel). Not locked, so machines on the office LAN / Tailscale can turn it off and use
+    // native TCP/UDP to SV3 directly.
+    config::DEFAULT_SETTINGS
+        .write()
+        .unwrap()
+        .insert("allow-websocket".to_owned(), "Y".to_owned());
 
     // Defaults people may still change.
     config::DEFAULT_LOCAL_SETTINGS
